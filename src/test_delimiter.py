@@ -38,6 +38,13 @@ class TestSplitDelimiter(unittest.TestCase):
             TextNode("italic", TextType.ITALIC),
             TextNode(" word", TextType.TEXT)
         ])
+    def test_start_bold(self):
+        node = TextNode("**Bold** to begin with", TextType.TEXT)
+        new_nodes = split_nodes_delimiter([node], "**", TextType.BOLD)
+        self.assertEqual(new_nodes, [
+            TextNode("Bold", TextType.BOLD),
+            TextNode(" to begin with", TextType.TEXT)
+        ])
 
 class TestSplitImage(unittest.TestCase):
     def test_split_1_image(self):
@@ -176,7 +183,6 @@ class TestSplitLinkAndImage(unittest.TestCase):
             ],
             new_nodes,
         )
-
 
 if __name__ == "__main__":
     unittest.main()
